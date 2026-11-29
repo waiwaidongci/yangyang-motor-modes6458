@@ -20,17 +20,19 @@ def process_one():
     failure = None
     try:
         parameters = Parameters.model_validate(job["parameters"])
-        result = algorithm.evaluate(dataset["rows"], parameters)
+        result = algorithm.evaluate(dataset["rows"], parameters, job["retest_ids"])
         records = result["records"]
         if not records or any(set(record) != set(records[0]) for record in records):
             raise ValueError("Calculation returned inconsistent output rows.")
         report = {
             "dataset_sha256": dataset["checksum"],
             "observations": dataset["row_count"],
+            "retest_ids": job["retest_ids"],
             "metrics": result["metrics"],
             "diagnostics": result["diagnostics"],
             "handoff": decision.handoff(result),
             "artifact": {"columns": list(records[0]), "records": records},
+            "model": result["model"],
         }
         json.dumps(report, allow_nan=False)
     except ValueError as error:

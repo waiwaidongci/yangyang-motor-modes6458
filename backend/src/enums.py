@@ -17,3 +17,15 @@ class RunState(StrEnum):
 class Verdict(StrEnum):
     APPROVE = "approve"
     REJECT = "reject"
+
+
+class ModelStatus(StrEnum):
+    CANDIDATE = "candidate"
+    ACTIVE = "active"
+    RETIRED = "retired"
+
+
+class JudgementStatus(StrEnum):
+    ISSUED = "issued"
+    VOIDED = "voided"
+    SIGNED = "signed"
